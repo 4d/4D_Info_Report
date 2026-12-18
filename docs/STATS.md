@@ -8,17 +8,17 @@ Live download counters for each file, powered by GitHub badge endpoints. Use thi
 
 | 4D Version | Variant | File | Downloads |
 |---|---|---|---|
-| 21 R5 | All processors | 4D_Info_Report_v4_98_2_21R5.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/4.98.2/4D_Info_Report_v4_98_2_21R5.zip) |
-| | | 4D_Info_Report.zip (dependency manager) | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/21R5.6/4D_Info_Report.zip) |
-| 21 R4 | All processors | 4D_Info_Report_v4_98_2_21R4.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/4.98.2/4D_Info_Report_v4_98_2_21R4.zip) |
-| | | 4D_Info_Report.zip (dependency manager) | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/21R4.6/4D_Info_Report.zip) |
-| 21 R3 | All processors | 4D_Info_Report_v4_98_2_21R3.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/4.98.2/4D_Info_Report_v4_98_2_21R3.zip) |
-| | | 4D_Info_Report.zip (dependency manager) | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/21R3.6/4D_Info_Report.zip) |
-| 21 LTS | All processors | 4D_Info_Report_v4_98_2_21.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/4.98.2/4D_Info_Report_v4_98_2_21.zip) |
-| | | 4D_Info_Report.zip (dependency manager) | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/21.6/4D_Info_Report.zip) |
-| 20 R10 | All processors | 4D_Info_Report_v4_98_2_20R10.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/4.98.2/4D_Info_Report_v4_98_2_20R10.zip) |
-| | | 4D_Info_Report.zip (dependency manager) | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/20R10.6/4D_Info_Report.zip) |
-| 20 LTS | All processors | 4D_Info_Report_v4_98_2_20.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/4.98.2/4D_Info_Report_v4_98_2_20.zip) |
+| 21 R5 | All processors | 4D_Info_Report_v4_98_5_21R5.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/4.98.5/4D_Info_Report_v4_98_5_21R5.zip) |
+| | | 4D_Info_Report.zip (dependency manager) | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/21R5.7/4D_Info_Report.zip) |
+| 21 R4 | All processors | 4D_Info_Report_v4_98_5_21R4.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/4.98.5/4D_Info_Report_v4_98_5_21R4.zip) |
+| | | 4D_Info_Report.zip (dependency manager) | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/21R4.7/4D_Info_Report.zip) |
+| 21 R3 | All processors | 4D_Info_Report_v4_98_5_21R3.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/4.98.5/4D_Info_Report_v4_98_5_21R3.zip) |
+| | | 4D_Info_Report.zip (dependency manager) | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/21R3.7/4D_Info_Report.zip) |
+| 21 LTS | All processors | 4D_Info_Report_v4_98_5_21.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/4.98.5/4D_Info_Report_v4_98_5_21.zip) |
+| | | 4D_Info_Report.zip (dependency manager) | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/21.7/4D_Info_Report.zip) |
+| 20 R10 | All processors | 4D_Info_Report_v4_98_5_20R10.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/4.98.5/4D_Info_Report_v4_98_5_20R10.zip) |
+| | | 4D_Info_Report.zip (dependency manager) | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/20R10.7/4D_Info_Report.zip) |
+| 20 LTS | All processors | 4D_Info_Report_v4_98_5_20.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/4.98.5/4D_Info_Report_v4_98_5_20.zip) |
 | 19 R6 | Intel/AMD only | 4D_Info_Report_v4_83_I_19R6.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/archives/4D_Info_Report_v4_83_I_19R6.zip) |
 | | All processors | 4D_Info_Report_v4_83_IS_19R6.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/archives/4D_Info_Report_v4_83_IS_19R6.zip) |
 | 19 | Intel/AMD only | 4D_Info_Report_v4_98_2_I_19.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/archives/4D_Info_Report_v4_98_2_I_19.zip) |
