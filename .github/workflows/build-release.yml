@@ -1,163 +1,178 @@
 name: Build release
 
+# Triggered by 4eDimension/4D_Info_Report:
+#   - "Build public release"  -> repository_dispatch trigger-workflow (client_payload.plan, mode release)
+#   - "Refresh public docs"   -> repository_dispatch sync-docs        (client_payload.plan, mode refresh)
+# The plan (version, Dependency Manager patch, tags to delete, 4D versions, PDF, 4D 19 zips) is
+# computed by .github/scripts/release_docs.py in the private repo. Run by hand without a payload,
+# the plan is computed here from the private repo (package.json for "release", the latest public
+# release for "docs").
+
 on:
   repository_dispatch:
-    types: [trigger-workflow]
+    types: [trigger-workflow, sync-docs]
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: release = upload + Dependency Manager tags + cleanup + docs, docs = docs only
+        options:
+          - docs
+          - release
+        default: docs
+      dry_run:
+        type: boolean
+        description: Show what would be uploaded, deleted and committed, change nothing
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-release
+  cancel-in-progress: false
 
 jobs:
-  Upload-release-assets:
-    permissions: write-all
+  Publish:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.TARGET_TOKEN_GITHUB }}
+      GH_REPO: ${{ github.repository }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
     steps:
       - name: Copy repository in runner
-        id: checkout_repo
         uses: actions/checkout@v6
+        with:
+          token: ${{ secrets.TARGET_TOKEN_GITHUB }}
 
-      - name: Copy package.json in runner
-        id: checkout_info_report
+      - name: Copy the private repository (release script, package.json)
         uses: actions/checkout@v6
         with:
           repository: 4eDimension/4D_Info_Report
           token: ${{ secrets.TARGET_TOKEN_GITHUB }}
           ref: main
-          path: 4D_Info_Report
+          path: .private
+          sparse-checkout: |
+            .github
+            package.json
+          sparse-checkout-cone-mode: false
 
-      - name: Get version
-        id: version
+      - name: Resolve the plan
+        id: plan
+        env:
+          PAYLOAD_PLAN: ${{ toJSON(github.event.client_payload.plan) }}
+          MANUAL_MODE: ${{ inputs.mode }}
         run: |
-          git pull origin main
+          set -euo pipefail
+          PLAN="$RUNNER_TEMP/plan.json"
+          SCRIPT=.private/.github/scripts/release_docs.py
+          if [ -n "${PAYLOAD_PLAN}" ] && [ "${PAYLOAD_PLAN}" != "null" ]; then
+            printf '%s' "${PAYLOAD_PLAN}" > "$PLAN"
+          elif [ "${MANUAL_MODE}" = "release" ]; then
+            python3 "$SCRIPT" plan --mode release --version "$(jq -r .version .private/package.json)" --out "$PLAN" > /dev/null
+          else
+            python3 "$SCRIPT" plan --mode refresh --out "$PLAN" > /dev/null
+          fi
+          jq . "$PLAN"
           {
-            echo 'inforeport_version<<EOF'
-            cat 4D_Info_Report/package.json | jq -r ".version"
-            echo EOF
+            echo "path=$PLAN"
+            echo "mode=$(jq -r .mode "$PLAN")"
+            echo "version=$(jq -r .version "$PLAN")"
           } >> "$GITHUB_OUTPUT"
         shell: bash
 
-      - name: Get major version
-        id: major_version
-        run: |
-          TAG=${{ steps.version.outputs.inforeport_version }}
-          echo "major_version=${TAG:0:1}" >> $GITHUB_OUTPUT
-        shell: bash
-#4.82.2
-      - name: Get minor version
-        id: minor_version
-        run: |
-          TAG=${{ steps.version.outputs.inforeport_version }}
-          echo "minor_version=${TAG:2:2}" >> $GITHUB_OUTPUT
-        shell: bash
-
-      - name: Get patch version
-        id: patch_version
-        run: |
-          TAG=${{ steps.version.outputs.inforeport_version }}
-          echo "patch_version=${TAG:5:2}" >> $GITHUB_OUTPUT
-        shell: bash
-
       - name: Download artifacts
-        id: download
+        if: ${{ steps.plan.outputs.mode == 'release' }}
+        env:
+          PLAN: ${{ steps.plan.outputs.path }}
+          FTP_LOGIN: ${{ secrets.FTP_PRIVATE_LOGIN }}
+          FTP_PASSWORD: ${{ secrets.FTP_PRIVATE_PASSWORD }}
+          FTP_PATH: ${{ secrets.FTP_PRIVATE_PATH }}
         run: |
-          mkdir 4DIR
-          curl --ftp-ssl-reqd --user ${{ secrets.FTP_PRIVATE_LOGIN }}:'${{ secrets.FTP_PRIVATE_PASSWORD }}' --output ./4DIR/4D_Info_Report_v${{ steps.major_version.outputs.major_version }}_${{ steps.minor_version.outputs.minor_version }}_${{ steps.patch_version.outputs.patch_version }}_21R5.zip ${{ secrets.FTP_PRIVATE_PATH }}4D_Info_Report-21R5.zip
-          curl --ftp-ssl-reqd --user ${{ secrets.FTP_PRIVATE_LOGIN }}:'${{ secrets.FTP_PRIVATE_PASSWORD }}' --output ./4DIR/4D_Info_Report_v${{ steps.major_version.outputs.major_version }}_${{ steps.minor_version.outputs.minor_version }}_${{ steps.patch_version.outputs.patch_version }}_21R4.zip ${{ secrets.FTP_PRIVATE_PATH }}4D_Info_Report-21R4.zip
-          curl --ftp-ssl-reqd --user ${{ secrets.FTP_PRIVATE_LOGIN }}:'${{ secrets.FTP_PRIVATE_PASSWORD }}' --output ./4DIR/4D_Info_Report_v${{ steps.major_version.outputs.major_version }}_${{ steps.minor_version.outputs.minor_version }}_${{ steps.patch_version.outputs.patch_version }}_21R3.zip ${{ secrets.FTP_PRIVATE_PATH }}4D_Info_Report-21R3.zip
-          curl --ftp-ssl-reqd --user ${{ secrets.FTP_PRIVATE_LOGIN }}:'${{ secrets.FTP_PRIVATE_PASSWORD }}' --output ./4DIR/4D_Info_Report_v${{ steps.major_version.outputs.major_version }}_${{ steps.minor_version.outputs.minor_version }}_${{ steps.patch_version.outputs.patch_version }}_21.zip ${{ secrets.FTP_PRIVATE_PATH }}4D_Info_Report-21-LTS.zip
-          curl --ftp-ssl-reqd --user ${{ secrets.FTP_PRIVATE_LOGIN }}:'${{ secrets.FTP_PRIVATE_PASSWORD }}' --output ./4DIR/4D_Info_Report_v${{ steps.major_version.outputs.major_version }}_${{ steps.minor_version.outputs.minor_version }}_${{ steps.patch_version.outputs.patch_version }}_20R10.zip ${{ secrets.FTP_PRIVATE_PATH }}4D_Info_Report-20R10.zip
-          curl --ftp-ssl-reqd --user ${{ secrets.FTP_PRIVATE_LOGIN }}:'${{ secrets.FTP_PRIVATE_PASSWORD }}' --output ./4DIR/4D_Info_Report_v${{ steps.major_version.outputs.major_version }}_${{ steps.minor_version.outputs.minor_version }}_${{ steps.patch_version.outputs.patch_version }}_20.zip ${{ secrets.FTP_PRIVATE_PATH }}4D_Info_Report-20-LTS.zip
+          set -euo pipefail
+          FV=$(jq -r .file_version "$PLAN")
+          rm -rf 4DIR && mkdir -p 4DIR/version 4DIR/dm
+          jq -r '.targets[] | [.ftp, .file, (.dm // "")] | @tsv' "$PLAN" | while IFS=$'\t' read -r ftp file dm; do
+            out="4DIR/version/4D_Info_Report_v${FV}_${file}.zip"
+            echo "⬇️  ${ftp} -> ${out}"
+            curl -sSf --ftp-ssl-reqd --user "${FTP_LOGIN}:${FTP_PASSWORD}" --output "$out" "${FTP_PATH}${ftp}"
+            if [ -n "$dm" ]; then
+              mkdir -p "4DIR/dm/$dm" && cp "$out" "4DIR/dm/$dm/4D_Info_Report.zip"
+            fi
+          done
+          find 4DIR -type f -exec ls -l {} +
         shell: bash
 
-      - name: Upload others assets
-        uses: svenstaro/upload-release-action@v2
-        with:
-          repo_token: ${{ secrets.TARGET_TOKEN_GITHUB }}
-          file: ./4DIR/4D*
-          tag: ${{ steps.version.outputs.inforeport_version }}
-          body: 4D_Info_Report v${{ steps.version.outputs.inforeport_version }} for the latest 4D Rx & LTS versions (compiled for Intel and Silicon)
-          file_glob: true
-          overwrite: true
-
-      - name: Download artifact 4D 20R10
-        id: download-4D-20R10
+      - name: Publish the release and the Dependency Manager tags
+        if: ${{ steps.plan.outputs.mode == 'release' }}
+        env:
+          PLAN: ${{ steps.plan.outputs.path }}
         run: |
-          rm 4DIR/*.zip
-          curl --ftp-ssl-reqd --user ${{ secrets.FTP_PRIVATE_LOGIN }}:'${{ secrets.FTP_PRIVATE_PASSWORD }}' --output ./4DIR/4D_Info_Report.zip ${{ secrets.FTP_PRIVATE_PATH }}4D_Info_Report-20R10.zip
+          set -euo pipefail
+          V=$(jq -r .version "$PLAN")
+          P=$(jq -r .dm_patch "$PLAN")
+          run() { if [ "$DRY_RUN" = "true" ]; then echo "[dry run] $*"; else "$@"; fi; }
+          publish() { # tag latest notes files...
+            local tag=$1 latest=$2 notes=$3; shift 3
+            if gh release view "$tag" > /dev/null 2>&1; then
+              run gh release upload "$tag" "$@" --clobber
+            else
+              run gh release create "$tag" "$@" --title "$tag" --notes "$notes" --latest="$latest"
+            fi
+          }
+          publish "$V" true "4D_Info_Report v${V} for the latest 4D Rx & LTS versions (compiled for Intel and Silicon)" 4DIR/version/*.zip
+          for dir in 4DIR/dm/*/; do
+            dm=$(basename "$dir")
+            publish "${dm}.${P}" false "4D_Info_Report v${V} for automatic download via dependencies manager (see readme)" "${dir}4D_Info_Report.zip"
+          done
         shell: bash
 
-      - name: Upload asset 4D 20R10
-        uses: svenstaro/upload-release-action@v2
-        with:
-          repo_token: ${{ secrets.TARGET_TOKEN_GITHUB }}
-          file: ./4DIR/4D_Info_Report.zip
-          tag: "20R10.6"
-          body: for automatic download via dependencies manager (see readme)
-          file_glob: true
-          overwrite: true
-
-      - name: Download artifact 4D 21
-        id: download-4D-21
+      - name: Delete the previous releases
+        if: ${{ steps.plan.outputs.mode == 'release' }}
+        env:
+          PLAN: ${{ steps.plan.outputs.path }}
         run: |
-          rm 4DIR/4D_Info_Report.zip
-          curl --ftp-ssl-reqd --user ${{ secrets.FTP_PRIVATE_LOGIN }}:'${{ secrets.FTP_PRIVATE_PASSWORD }}' --output ./4DIR/4D_Info_Report.zip ${{ secrets.FTP_PRIVATE_PATH }}4D_Info_Report-21-LTS.zip
+          set -euo pipefail
+          V=$(jq -r .version "$PLAN")
+          P=$(jq -r .dm_patch "$PLAN")
+          jq -r '.delete_tags[]' "$PLAN" | while read -r tag; do
+            # never the archives, the new release or a Dependency Manager tag of the new patch
+            if [ "$tag" = archives ] || [ "$tag" = "$V" ] || [[ "$tag" =~ ^[0-9]+(R[0-9]+)?\.${P}$ ]]; then
+              echo "⚠️  refusing to delete $tag"; continue
+            fi
+            if ! gh release view "$tag" > /dev/null 2>&1; then
+              echo "already gone: $tag"
+            elif [ "$DRY_RUN" = "true" ]; then
+              echo "[dry run] gh release delete $tag --cleanup-tag -y"
+            else
+              gh release delete "$tag" --cleanup-tag -y
+            fi
+          done
         shell: bash
 
-      - name: Upload asset 4D 21
-        uses: svenstaro/upload-release-action@v2
-        with:
-          repo_token: ${{ secrets.TARGET_TOKEN_GITHUB }}
-          file: ./4DIR/4D_Info_Report.zip
-          tag: "21.6"
-          body: for automatic download via dependencies manager (see readme)
-          file_glob: true
-          overwrite: true
-
-      - name: Download artifact 4D 21R3
-        id: download-4D-21R3
+      - name: Update DOWNLOAD.md, STATS.md and README.md
+        env:
+          PLAN: ${{ steps.plan.outputs.path }}
+          VERSION: ${{ steps.plan.outputs.version }}
         run: |
-          rm 4DIR/4D_Info_Report.zip
-          curl --ftp-ssl-reqd --user ${{ secrets.FTP_PRIVATE_LOGIN }}:'${{ secrets.FTP_PRIVATE_PASSWORD }}' --output ./4DIR/4D_Info_Report.zip ${{ secrets.FTP_PRIVATE_PATH }}4D_Info_Report-21R3.zip
+          set -euo pipefail
+          python3 .private/.github/scripts/release_docs.py update --plan "$PLAN" --root .
+          if git diff --quiet -- docs README.md; then
+            echo "Docs already up to date"
+            exit 0
+          fi
+          git --no-pager diff -- docs README.md
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "[dry run] not committed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/DOWNLOAD.md docs/STATS.md README.md
+          git commit -m "docs: update download links to ${VERSION}"
+          for i in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main
+          done
+          exit 1
         shell: bash
-
-      - name: Upload asset 4D 21R3
-        uses: svenstaro/upload-release-action@v2
-        with:
-          repo_token: ${{ secrets.TARGET_TOKEN_GITHUB }}
-          file: ./4DIR/4D_Info_Report.zip
-          tag: "21R3.6"
-          body: for automatic download via dependencies manager (see readme)
-          file_glob: true
-          overwrite: true
-
-      - name: Download artifact 4D 21R4
-        id: download-4D-21R4
-        run: |
-          rm 4DIR/4D_Info_Report.zip
-          curl --ftp-ssl-reqd --user ${{ secrets.FTP_PRIVATE_LOGIN }}:'${{ secrets.FTP_PRIVATE_PASSWORD }}' --output ./4DIR/4D_Info_Report.zip ${{ secrets.FTP_PRIVATE_PATH }}4D_Info_Report-21R4.zip
-        shell: bash
-
-      - name: Upload asset 4D 21R4
-        uses: svenstaro/upload-release-action@v2
-        with:
-          repo_token: ${{ secrets.TARGET_TOKEN_GITHUB }}
-          file: ./4DIR/4D_Info_Report.zip
-          tag: "21R4.6"
-          body: for automatic download via dependencies manager (see readme)
-          file_glob: true
-          overwrite: true
-
-      - name: Download artifact 4D 21R5
-        id: download-4D-21R5
-        run: |
-          rm 4DIR/4D_Info_Report.zip
-          curl --ftp-ssl-reqd --user ${{ secrets.FTP_PRIVATE_LOGIN }}:'${{ secrets.FTP_PRIVATE_PASSWORD }}' --output ./4DIR/4D_Info_Report.zip ${{ secrets.FTP_PRIVATE_PATH }}4D_Info_Report-21R5.zip
-        shell: bash
-
-      - name: Upload asset 4D 21R5
-        uses: svenstaro/upload-release-action@v2
-        with:
-          repo_token: ${{ secrets.TARGET_TOKEN_GITHUB }}
-          file: ./4DIR/4D_Info_Report.zip
-          tag: "21R5.6"
-          body: for automatic download via dependencies manager (see readme)
-          file_glob: true
-          overwrite: true
