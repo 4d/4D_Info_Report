@@ -89,10 +89,11 @@ Centralized downloads for all component versions, documentation and host samples
 
 - [Online Reference Documentation](reference/01_introduction.md)
 
-- [PDF reference documentation](https://github.com/4d/4D_Info_Report/releases/download/archives/4D_Info_Report_v4_98_Ref_v45.pdf)
+- [PDF reference documentation](https://github.com/4d/4D_Info_Report/releases/download/archives/4D_Info_Report_v4_98_5_Ref_v46.pdf)
 
 ### Host sample databases
 
+- [Host database for 4D 20 (contains host shared methods examples)](https://github.com/4d/4D_Info_Report/releases/download/archives/4D_Info_Report_Host_T_v10_20.zip)
 - [Host database for 4D 19 (contains host shared methods examples)](https://github.com/4d/4D_Info_Report/releases/download/archives/4D_Info_Report_Host_T_v9_19.zip)
 - [Host database for 4D 17 (contains host shared methods examples)](https://github.com/4d/4D_Info_Report/releases/download/archives/4D_Info_Report_Host_T_v8_v17.zip)
 - [Host database for 4D 12 (contains host shared methods examples)](https://github.com/4d/4D_Info_Report/releases/download/archives/4D_Info_Report_Host_T_v6_v12.zip)

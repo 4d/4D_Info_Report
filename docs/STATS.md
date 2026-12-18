@@ -39,7 +39,8 @@ Live download counters for each file, powered by GitHub badge endpoints. Use thi
 
 | Type | File | Downloads |
 |---|---|---|
-| PDF reference | 4D_Info_Report_v4_98_Ref_v45.pdf | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/archives/4D_Info_Report_v4_98_Ref_v45.pdf) |
+| PDF reference | 4D_Info_Report_v4_98_5_Ref_v46.pdf | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/archives/4D_Info_Report_v4_98_5_Ref_v46.pdf) |
+| Host sample (4D 20) | 4D_Info_Report_Host_T_v10_20.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/archives/4D_Info_Report_Host_T_v10_20.zip) |
 | Host sample (4D 19) | 4D_Info_Report_Host_T_v9_19.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/archives/4D_Info_Report_Host_T_v9_19.zip) |
 | Host sample (4D 17) | 4D_Info_Report_Host_T_v8_v17.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/archives/4D_Info_Report_Host_T_v8_v17.zip) |
 | Host sample (4D 12) | 4D_Info_Report_Host_T_v6_v12.zip | ![Downloads](https://img.shields.io/github/downloads/4d/4D_Info_Report/archives/4D_Info_Report_Host_T_v6_v12.zip) |
