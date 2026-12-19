@@ -45,8 +45,8 @@ Centralized downloads for all component versions, documentation and host samples
 
 ### 4D 19
 
-- [v4.98.2 for 4D 19 (Intel/AMD only)](https://github.com/4d/4D_Info_Report/releases/download/archives/4D_Info_Report_v4_98_2_I_19.zip)
-- [v4.98.2 for 4D 19](https://github.com/4d/4D_Info_Report/releases/download/archives/4D_Info_Report_v4_98_2_IS_19.zip)
+- [v4.98.5 for 4D 19 (Intel/AMD only)](https://github.com/4d/4D_Info_Report/releases/download/archives/4D_Info_Report_v4_98_5_I_19.zip)
+- [v4.98.5 for 4D 19](https://github.com/4d/4D_Info_Report/releases/download/archives/4D_Info_Report_v4_98_5_IS_19.zip)
 
 ### 4D 18
 
