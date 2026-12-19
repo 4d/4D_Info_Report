@@ -1,8 +1,18 @@
-# aa4D_NP_Agent_Schedule_Call
+# aa4D_NP_Agent_Schedule_Call (invisible)
 
 ## Overview
 
 This page documents aa4D_NP_Agent_Schedule_Call in the 4D_Info_Report reference.
+
+## Syntax
+
+```4d
+aa4D_NP_Agent_Schedule_Call (Nb_of_seconds)
+```
+
+| Parameter | Type | Description |
+|---|---|---|
+| Nb_of_seconds | Integer | Number of seconds to retrieve values in memory in the stored procedure (answer in JSON, pass 0 to stop it) |
 
 ## Description
 

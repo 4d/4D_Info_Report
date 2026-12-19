@@ -29,19 +29,15 @@ The «Prefs Graph...» allows to set the default display settings of a graph: th
 
 If the “8th polygon” is checked, choose what radio button correspond to your choice: it can be the Stack size (sum of the Stack size, default value) or another choice to display in the graph (as the eighth polygon) for example the variation of the Used Virtual Mem (Memory), or Free Memory (in RAM), or both.
 
-Introduced in v4.70: “Attentions polyline” setting, to default the display of the Attention level when opening the SVG Graph (“Hidden polygon”, “Light polygon”, “Full polygon”).
+“Attentions polyline” setting, to default the display of the Attention level when opening the SVG Graph (“Hidden polygon”, “Light polygon”, “Full polygon”. Default is “Hidden polygon”, color is pink).
 
-Introduced in v4.71:
+“Graph background”: Default is “White”, other choices are: “Light grey”, “Medium grey”, and also on PC, “Dark mode” and “Black mode”.
 
-“Dark mode” also on PC, for the “Graph background”:, now integrated in v4.71, and a “Black mode” added for an even darker background. (also available on PC). New Check Box “Gradient Color” to apply a vertical gradient to the background color (except “Dark mode” and “Black mode”)
+The Check Box “Gradient Color” is to apply a vertical gradient to the background color (except “Dark mode” and “Black mode”).
 
-The “Graph...” button (Command/Crtl G) will display a new dialog with an SVG graph displaying the values of the arrays, or bring to front the currently displayed Graph SVG dialog.
+These settings of the Preferences Graphics, when saved (or used with default values), are stored in your local preferences folder for the component ‘4D_Info_Report_Prefs’ in this file, as a suite of digits:
 
-(if less than two reports (not ignored) are listed in the List box, the “Graph…” button is invisible)
-
-If you click this button with Shift down or Right-click, you force the display of a new Graph dialog.     Same with “+”. If Alt (Option on macOS) is down, this graph dialog will be condensed vertically.
-
-Otherwise, if a related Graph dialog already exists for the compare dialog, it will be brought to front:
+![Graph preferences file content](images/06_pref_graph_svg/image33.png)
 
 ---
 
@@ -65,7 +61,7 @@ When one of these checkboxes is checked, you can toggle the display for these th
 
 When the button shows the letter «D» (default), if both Nb users and one of the two other checkboxes is checked, you will see a double mark (scale for users in blue, others in black) or a single mark for all.
 
-When clicking this small button (or when using the shortcut «Command/Crtl G»), it will switch to single mark («S» : same scale for all) if not already the case, then will switch to «L» (Logarithmic scale), and then to «H» (hide (Left values) polygons). Next click returns to the default display («D»).
+When clicking this small button (or when using the shortcut «Command/Ctrl G»), it will switch to single mark («S» : same scale for all) if not already the case, then will switch to «L» (Logarithmic scale), and then to «H» (hide (Left values) polygons). Next click returns to the default display («D»).
 
 Here are the 3 (Big label limitation) or 4 kinds of display for the «Left» values:
 
@@ -75,18 +71,23 @@ If you see a separate blue Y series of values on the left, it corresponds to the
 
 ### Shortcuts
 
-All shortcuts (new in v4.89.7, completed in v4.90), or click the Question mark button in the dialog:
+All shortcuts in the Graph dialog (or click the Question mark button to remind them):
 
-- "Command/Crtl g": Switch the kind of display of the left scale of the graph
-- "Command/Crtl d": Switch between the “Report” view and the “Day” view.
-- "Command/Crtl f": Switch the level of display of the Attention thick pink polygon.
-- "Command/Crtl r": Switch between the “Normal” and the “Mini” vertical size of the dialog.
-- "Command/Crtl t": Put the focus in the Graph Title text area.
-- "Command/Crtl p": Switch between the normal and light thickness of the polygons drawing.
-- "Command/Crtl y": Switch between the values displayed as the 8th polygon
-- "Command/Crtl l": (lowercase L) Switch between normal and big label for the vertical scales
-- "Command/Crtl b": background of the graph gets darker (B to get it lighter)
-- "Command/Crtl ?": (question mark) Display this dialog with the list of the shortcuts
+- "Command/Ctrl g": Switch the kind of display of the left scale of the graph
+- "Command/Ctrl d": Switch between the “Report” view and the “Day” view.
+- "Command/Ctrl a" (or f): Switch the level of display of the Attention thick pink polygon.
+- "Command/Ctrl r": Switch between the “Normal” and the “Mini” vertical size of the dialog.
+- "Command/Ctrl t": Put the focus in the Graph Title text area.
+- "Command/Ctrl p": Switch between the normal and light thickness of the polygons drawing.
+- "Command/Ctrl y": Switch between the values displayed as the 8th polygon
+- "Command/Ctrl l": (lowercase L) Switch between normal and big label for the vertical scales
+- "Command/Ctrl b": background of the graph gets darker (B to get it lighter)
+- "Command/Ctrl ?": (question mark) Display this dialog with the list of the shortcuts ![Question mark button](images/06_pref_graph_svg/image34.png)
+
+**Highlight via Function Key:**
+
+- F1: Users, F2: Tasks, F3: User processes, F4: Used Cache Size, F5: Cache Size
+- F6: Used Ram, F7: Stack Size, F8: Free Memory, F9: Used Virtual Memory, F10: (none)
 
 ### Hidden buttons in the Graph dialog
 
@@ -126,7 +127,7 @@ Click twice to set the left limit, and right-click (or Shift click) to set the r
 
 ![](images/06_pref_graph_svg/image13.png)
 
-before the application of the display of the selected reports:
+The selected range of reports will be displayed in full width:
 
 ![](images/06_pref_graph_svg/image14.png)
 
@@ -174,7 +175,7 @@ Double-click in the graph the highlighted corresponding report:
 
 (same result as a double-click in one of the lines of the List box in the Compare dialog)
 
-A reduced windows with the report content will be displayed.
+A reduced windows with the report content will be displayed. For example:
 
 ![](images/06_pref_graph_svg/image19.png)
 
@@ -224,21 +225,25 @@ You can also scale up or down via the keyboard Up Arrow Key and Down Arrow Key.
 
 ### Display the current Attention section
 
-(«Command/Crtl F»: Switch the level of display of the Attention polygon.)
+(«Command/Ctrl A»: Switch the level of display of the Attention polygon.)
 
 ![](images/06_pref_graph_svg/image22.png)
 
 If the button «Attention» is enabled (at least one report has an Attention item), you can click once to get a pale pink polygon,
 
-The vertical step show the number of Attention item found in the Attention section of each report.
+The vertical step shows the number of Attention items found in the Attention section of each report.
 
 If you click another time, this new polygon will appear darker, and other polygons will be dimmed.
 
-(If you click again another time, this Attention polygon will be hidden).
+(If you click again another time, this Attention polygon will be hidden.)
 
 ![](images/06_pref_graph_svg/image23.png)
 
-The content of the Attention section is also displayed in the Graph:
+Note (new in v4.98.5): On the lower right part of the graph, there is a new SVG icon, showing the 3 possible levels of Attentions display: if you click the circle, you increase (or hide) the level.
+
+![Attention level icon](images/06_pref_graph_svg/image35.png)
+
+The content of the Attention section can also be displayed in the Graph:
 
 When moving the mouse over reports in this mode, if there is at least one Attention, you will get the detail of the Attention section displayed on top of the SVG graph (at the opposite side)
 
@@ -246,27 +251,29 @@ This text is drawn over a background rectangle (with some transparency)
 
 ![](images/06_pref_graph_svg/image24.png)
 
+New: if there is no Attention, basic information will be displayed at the top left of the graph:
+
+![Basic information displayed when there is no Attention](images/06_pref_graph_svg/image36.png)
+
 If the background color is a light yellow, it means that the content of the Attention section changed compared to the Attention section of the previous existing report, otherwise it is white.
 
 (With Dark or Black background setting, of course the Attention section is in lighter grey mode.)
 
-The dynamic display of the Attention section avoids the need to open the related report to check its content. Once this content is displayed, you can click again the Attention button to change the display of the other polygons.
+The dynamic display of the Attention section avoids the need to open the related report to check its content. Once this content is displayed, you can click again the Attention button to change the level of the Attention display or move over other reports to see their Attention content.
 
 ### View by 'Day' instead of the default view by 'Report'
 
 (also set via the Prefs Graph…)
 
-If in the pop-up (at the left of the zoom Zx buttons) if you choose 'Day', a day view will be displayed.
+If in the pop-up (at the left of the zoom Zx buttons) you choose 'Day', a Day view will be displayed.
 
 ![](images/06_pref_graph_svg/image25.png)
 
 This 'Day' view will be scaled for X values on the 24 hours of the current selected day.
 
-Alternate vertical background will mark each hour of the day.
+A vertical background marks each hour of the day. Every 2 hours’ time is displayed on top (opt AM/PM).
 
 If a current report was selected in the 'Report' view before switching to the 'Day' view, then the daily reports will correspond to the current day of this selected report.
-
-(if no report was selected, the day of the last report will be displayed).
 
 When “Day” is selected, you can now navigate to previous or next day (if it exists):
 
@@ -276,21 +283,17 @@ When “Day” is selected, you can now navigate to previous or next day (if it 
 
 (if when clicking, you shift down, you will move to the next or previous week same calendar day).
 
-You can switch back to the 'Report' view (where you will be able to scroll).
-
-The highlighted report should remain the same when switching the view.
-
 ### Highlight a specific polygon in the SVG Graph
 
 A Graph with many polygons displayed and many values reported might be difficult to read.
 
 If you want to pay attention to a particular set of values (users, cache, memory), it is now easy to highlight the specific polygon without de-activating the display of other polygons (via uncheck of their Draw checkbox).
 
-With your mouse, just mouse over the label of your choice, in this example “Nb Users”:
+With your mouse, just mouse over the label of your choice, in this example “Count Users”:
 
 ![](images/06_pref_graph_svg/image27.png)
 
-The selected polygon of the corresponding label with get the most Opacity to be the most visible, and the related other values (in this case “Nb tasks” and “Nb count user process”) will also get la lighter opacity.
+The selected polygon of the corresponding label with get the most Opacity to be the most visible, and the related other values (in this case “Count tasks” and “Count user process”) will also get la lighter opacity.
 
 All other displayed polygons will be more transparent to ease the readability.
 
@@ -306,17 +309,19 @@ If you open a Graph dialog from this Compare dialog, it will also complete the p
 
 ![](images/06_pref_graph_svg/image29.png)
 
-Reminder about the updated buttons in the Compare dialogs in v4.70 (also reminded in help tips):
+Reminder about the updated buttons in the Compare dialogs (also reminded in help tips):
 
 ![](images/06_pref_graph_svg/image30.png)
 
-(the “+” button next to “Graph…” is to display a Graph dialog in a new process with the last prefs)
+![“+” button: open dialog for a new SVG](images/06_pref_graph_svg/image37.png)
+
+(the “+” button next to “Graph…” is to display a Graph dialog in a new process with the last Graph preferences applied)
 
 ### Remote access to reports
 
 (and values shown in the List box of the Compare dialog)
 
-A dialog is available (also in Remote mode), via the method «aa4D_NP_Report_Export_Display» *                 (or the menu “File / Database reports export” when the component is opened directly)
+A dialog is available (also in Remote mode), via the method «aa4D_NP_Report_Export_Display» * (or the menu “File / Database reports export” when the component is opened directly)
 
 If there is one menu item (for access to “4D_Info_Report” for administrators) that you implement in your Host database, we recommend that it executes a simple method like this:
 
@@ -331,15 +336,17 @@ End if
 
 ![](images/06_pref_graph_svg/image31.png)
 
-After selecting (or entering) your criteria in the Top/Left part of this dialog, if you click the button
-
-“Get in Compare dialog”, a new dialog will display the values retrieved from the 4D Server, similar to the one displayed via «aa4D_NP_Report_Compare_Display». From this new dialog, you will be able to sort the values displayed in the List box, or display a SVG Graph.
+After selecting (or entering) your criteria in the Top/Left part of this dialog, if you click the button “Get in Compare dialog”, a new dialog will display the values retrieved from the 4D Server, similar to the one displayed via «aa4D_NP_Report_Compare_Display». From this new dialog, you will be able to sort the values displayed in the List box, or display a SVG Graph.
 
 If you click the “Manage…” button, you will access the Manage dialog, to start or stop the stored procedure, or import reports from 4D Server.
 
+New in v4.96: First and Last Reports mentioned in the dialog, and Total number of reports (Server).
+
+New in v4.97: Clicking another radio button will update the corresponding value (calculated via the parsing of the reports on the Server: be aware of this).
+
 Below “Get in Compare dialog”, there is this button: “Live update dialog”.
 
-If you click this button, you will directly get the Compare dialog with the next reports from the stored procedure. If this stored procedure is not activated, it will be by clicking this button, creating regular reports every 12 seconds.
+If you click this button, you will directly get the Compare dialog with the next reports from the stored procedure. If this stored procedure is not activated, it will be by clicking this button, creating regular reports as fast as possible.
 
 In the compare dialog, the “Live update” checkbox will be checked directly.
 
@@ -363,7 +370,7 @@ If (for example) you have started the stored procedure to create reports every N
 
 ![](images/06_pref_graph_svg/image32.png)
 
-So with this version, if for any reason the «Folder_reports» (by default next to the Data file) is no more available, Check if there is a folder named «Secured_Folder_reports» in the Temp folder.
+If for any reason the «Folder_reports» (by default next to the Data file) is no more available, Check if there is a folder named «Secured_Folder_reports» in the Temp folder.
 
 If this folder exists, check what is the latest created folder inside:
 
@@ -393,30 +400,34 @@ The Attention_report.txt is created or updated when:
 
 There is a new content of the Attention section in the last created report, with at least one Attention raised, not just Information line(s).
 
-Example of a content of the Attention_report.txt:
+Example of a completed content of the Attention_report.txt:
 
 ```text
-Creation: 2025_08_28__12_37_23  V_English
+*********** Attention section ***********
 
-Information : Operating System: Windows 11 Pro 24H2 (26100.4652)
-Information : Virtual machine: VMware20,1
-Attention : The computer has not been restarted for more than 7 weeks
+Information : Operating System: macOS 15.8.1 (24H32) Sequoia
+Attention : Security risk : macOS 15.8.1 : update to 15.8.4 or later
+Attention : Security risk : Safari 27.0 : update to Safari 27.3 or later
 
-Information : Encryption of the datafile: version: 4.1
-Information : Database in Binary mode
-
-Attention : Backup : Automatic Restore database settings:
-Both settings are not checked (True)!
-
-Attention : Security risk : Port HTTP allowed : 80
+Attention : Security risk : Port HTTP allowed : 18080
 Information : Web : The Web Server is started
-Information : WEB OPTION (83): Disabled  Web Session IP address validation
-Information : Selector 44 (SQL Engine Case Sensitivity):  = 1
-Attention : Selector 34 (Debug Log Recording):  = 3
-Attention : Selector 79 (Diagnostic Log Recording):  = 1
+Information : WEB OPTION (83): Enabled Web Session IP address validation (default)
+Information : Administration window opened on Server
+Information : Processor Name: Apple M4 Pro
+Information : Encryption of the datafile: version: 4.1
+Attention : The computer has not been restarted for more than 3 weeks
+
+Attention : Remote Debugger activated at startup
+Information : Database in Binary mode
+Information : No backup set for this database
+
+Attention : Free Memory: 105 392 KB
+Attention : Selector 28 (4D Server Log Recording): = 1
+Attention : Selector 34 (Debug Log Recording): = 3
+Attention : Selector 79 (Diagnostic Log Recording): = 1
 Information : Administration window opened on Server
 
-(Raised information there cannot compensate for an in-depth analysis)
+(Raised information here cannot replace a thorough analysis)
 ```
 
 ---

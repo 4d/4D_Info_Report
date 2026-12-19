@@ -1,8 +1,18 @@
-# aa4D_M_Show_Preferences
+# aa4D_M_Show_Preferences (invisible)
 
 ## Overview
 
 This page documents aa4D_M_Show_Preferences in the 4D_Info_Report reference.
+
+## Syntax
+
+```4d
+aa4D_M_Show_Preferences ({vp_TextResult})
+```
+
+| Parameter | Type | Description |
+|---|---|---|
+| vp_TextResult | Pointer | Pointer to the text variable (or field) to get the Path. |
 
 ## Description
 

@@ -11,11 +11,12 @@ This information component is mainly designed to provide in readable text docume
 
 ---
 
-- **Supported version of 4D (component updated in v4.96.x):**
-    - 4D **20** version (up to 4D 21 versions, and later Feature release when available)
-    - _4D 18 LTS and 19 LTS versions with similar features are available with v4.96.1_
+- **Supported version of 4D (component updated in v4.98.5 or later):**
+    - 4D **20** versions, 4D **21 LTS**, up to 4D 21 R5, and next Feature releases when available
+    - _19 LTS versions with similar features are available with v4.98.5_
 
-*Archives of older versions :*
+*Archives of older versions :*  
+*For 4D 18: version v4.97.5*  
 *For 4D 17: version v4.33 (one built for 64-bit only, another one also built for 32-bit)*  
 *For 4D 16: version v4.9rZC rev3, for 4D 15: version v4.9rZ8 rev2,*  
 *For 4D 14: version v4.9rZ2 rev1, for 4D 13: version v4.9rZ2 rev1,*  
@@ -29,7 +30,7 @@ All versions of the component can handle reports created with 4D 21 Rx, 21, 20 R
 
 - It does not require or use plug-ins or another component (including 4D SVG).
 - It can be used with any Host database or as a stand-alone starting with **4D 20 (LTS or FR)**.  
-  (it will ask for an initial creation of a data file when used stand-alone).
+  (The component will ask for an initial creation of a data file when used stand-alone).
 - This component does not create or use table / record in the Host database (or in an external DB).
 
 **Confidentiality:**  
@@ -45,31 +46,34 @@ It will get some details on the computer and operating system, and the path name
 The built menu bars of the dialogs match other foreign languages (except Japanese))
 
 ## Supported Operating Systems, processors:
-All Operating systems compatible with 4D, Intel/AMD processors, Apple Silicon native (19.x, 19R6, 20 and later)
+All Operating systems compatible with 4D, Intel/AMD processors, Apple Silicon (19.x, 20 and later)
+- Also tested with Windows 11 26H2, currently an Insider Preview version from Microsoft
+- Also tested with MacOS 27.0 (Golden Gate), currently a beta version (beta 6)
 
 ## Naming convention:
 - **Name of the component:**  
-  The current name of the component is **4D_Info_Report**.  
-  (« _v4_ » is for all v4.x versions and may be replaced later by “4D_Info_Report_v5”).
+  The current name of the component is now «**4D_Info_Report**» (previously: «4D_Info_Report_v4»).
 
-  The current v4.90.x update for 4D 20 LTS or upper are available via the free 4D Github section.  
-  Also this pdf documentation, and archives of the components for older 4D versions:
+  The **current v4.98.x updated zip archives** for 4D 20 LTS or upper are available for Intel/AMD including Silicon processors via the free 4D GitHub section:  
+  [https://github.com/4d/4D_Info_Report](https://github.com/4d/4D_Info_Report)
 
-  **Updated archives in January 13, 2026:**
-  - 4D_Info_Report_v4.96_1_I_19.zip (I= built for Intel(+AMD) only, compatible Rosetta mode)
-  - 4D_Info_Report_v4.96_1_IS_19.zip (IS = built for Intel+AMD+Silicon)
-  - 4D_Info_Report_v4_65_18.zip (built for Intel(+AMD) only, compatible Rosetta mode)
+  This GitHub link also includes this pdf documentation, A Host template DB with some example Host methods, and archives of the components for older 4D versions.
 
-  Not updated in January 13, 2026:
-  - 4D_Info_Report_v4.83_1_I_19R6.zip (I= built for Intel(+AMD) only, compatible Rosetta mode)
-  - 4D_Info_Report_v4.83_IS_19R6.zip (IS = built for Intel+AMD+Silicon)
+  **Archives updated on December 18, 2026:**
+  - 4D_Info_Report_v4_98_5_I_19.zip (I= built for Intel(+AMD) only, compatible Rosetta mode)
+  - 4D_Info_Report_v4_98_5_IS_19.zip (IS = built for Intel+AMD+Silicon)
 
-  Older versions archives ends with the corresponding 4D version: <_12> to <_17>
+  Not updated on January 13, 2026 or later:
+  - 4D_Info_Report_v4_97_5_v18.zip (built for Intel(+AMD) only, compatible Rosetta mode)
+  - 4D_Info_Report_v4_83_I_19R6.zip (I= built for Intel(+AMD) only, compatible Rosetta mode)
+  - 4D_Info_Report_v4_83_IS_19R6.zip (IS = built for Intel+AMD+Silicon)
+
+  Older versions archives ends with the corresponding 4D version: «_12» to «_17»
 
 - **Name of the shared methods** (not changed for historical reasons)  
-  The name of the shared methods always begins with <aa4D_*>.
+  The name of the shared methods always begins with «aa4D_».
 
-- **Name of the created processes or worker:** always begins with <4DIRReport_> ($ can lead)
+- **Name of the created processes or worker:** always begins with «4DIReport_» ($ can lead)
 
 <!-- NAV_BUTTONS_START -->
 ## Navigation

@@ -1,8 +1,18 @@
-# aa4D_NP_Reports_Max_Get_Limit
+# aa4D_NP_Reports_Max_Get_Limit (preemptive, invisible)
 
 ## Overview
 
 This page documents aa4D_NP_Reports_Max_Get_Limit in the 4D_Info_Report reference.
+
+## Syntax
+
+```4d
+aa4D_NP_Reports_Max_Get_Limit -> Integer
+```
+
+| Parameter | Type | Description |
+|---|---|---|
+| Result: Max_Nb_of_reports | Integer | Maximum number of reports to keep (most recents) in «Folder_reports». |
 
 ## Description
 

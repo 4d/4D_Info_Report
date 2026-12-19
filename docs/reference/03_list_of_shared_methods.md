@@ -25,6 +25,7 @@ This page documents List of the shared methods of the component *(by category)*:
 - [aa4D_M_Folder_Rep_SetPath_local *](aa4D_M_Folder_Rep_SetPath_local.md)
 - [aa4D_M_Folder_Rep_GetPath_local *](aa4D_M_Folder_Rep_GetPath_local.md)
 - [aa4D_M_Get_Component_Version](aa4D_M_Get_Component_Version.md)
+- [aa4D_M_Get_Component_Version_t *](aa4D_M_Get_Component_Version_t.md)
 - [aa4D_M_Get_Information_Text](aa4D_M_Get_Information_Text.md)
 - [aa4D_M_Show_Preferences *](aa4D_M_Show_Preferences.md)
 - [aa4D_NP_Reports_Max_Set_Limit *](aa4D_NP_Reports_Max_Set_Limit.md)
@@ -34,8 +35,17 @@ This page documents List of the shared methods of the component *(by category)*:
 - [aa4D_M_Dialogs_Margins_Set *](aa4D_M_Dialogs_Margins_Set.md)
 - [aa4D_M_Dialogs_Margins_Get *](aa4D_M_Dialogs_Margins_Get.md)
 
+## **Other shared methods** (described in [Last implementations/Changes](08_changes.md))
+- [aa4D_NP_Dialog_About_4DIR](aa4D_NP_Dialog_About_4DIR.md)
+- [aa4D_M_Folder_Reports_Path_Set *](aa4D_M_Folder_Reports_Path_Set.md)
+- [aa4D_M_Win_Manufact_Model_Get *](aa4D_M_Win_Manufact_Model_Get.md)
+- [aa4D_M_Get_Build_more_info *](aa4D_M_Get_Build_more_info.md)
+- [aa4D_M_StoredProc_frequency_Set *](aa4D_M_StoredProc_frequency_Set.md)
+- [aa4D_M_StoredProc_frequency_Get *](aa4D_M_StoredProc_frequency_Get.md)
+- [aa4D_M_RunningProcesses2Search *](aa4D_M_RunningProcesses2Search.md)
+
 <!-- NAV_BUTTONS_START -->
 ## Navigation
 
-[Previous](./02_presentation.md) | [Summary](./01_introduction.md) | [Next](./04_main_parameter.md)
+[Previous](./02_presentation.md) | [Summary](./01_introduction.md) | [Next](./aa4D_M_CreateReport_faceless.md)
 <!-- NAV_BUTTONS_END -->

@@ -1,8 +1,18 @@
-# aa4D_NP_Reports_Max_Set_Limit
+# aa4D_NP_Reports_Max_Set_Limit (invisible / secured)
 
 ## Overview
 
 This page documents aa4D_NP_Reports_Max_Set_Limit in the 4D_Info_Report reference.
+
+## Syntax
+
+```4d
+aa4D_NP_Reports_Max_Set_Limit ({Max_Nb_of_reports})  // Updated v4.80
+```
+
+| Parameter | Type | Description |
+|---|---|---|
+| Max_Nb_of_reports | Integer | Set the maximum number of reports to keep in the «Folder_reports». The last value change will be handled every time a new report is created (new in v4.80) |
 
 ## Description
 

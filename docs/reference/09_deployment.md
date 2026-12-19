@@ -63,41 +63,12 @@ Remind that all shared methods beginning with “aa4D_NP” create a new process
 
 You can limit the access of reports stored in the Server, or the right to set or change the setting of the stored procedure («aa4D_NP_Schedule_Reports_Server”) from a remote user, via this code to implement, as the component execute this shared Host method if it exists, and expect a True Boolean result:
 
-```text
-//  Host method: “aa4D_M_Host_Allow_Report_access”  (example code)
-C_BLOB($1)
-C_BOOLEAN($0)
-C_BLOB($vxBlob)
-C_BOOLEAN($Allow)
-C_LONGINT($Offset)
-Allow:=True  // default answer
-If (Count parameters>=1)
-If (Type($1)=Is BLOB )
-vxBlob:=$1		  //---  in Unicode only, as the component is built in Unicode ---»
-ARRAY TEXT($at_infos;0)
-Allow:=True  // default answer
-If (Count parameters>=1)
-If (Type($1)=Is BLOB )
-vxBlob:=$1		  //---  in Unicode only, as the component is built in Unicode ---»
-ARRAY TEXT($at_infos;0)
-BLOB TO VARIABLE($vxBlob;$at_infos;$Offset)
-//- $at_infos{1}:=Current user
-//- $at_infos{2}:=(local) I.P. address
-//- $at_infos{3}:=Current machine
-//- $at_infos{4}:=Current machine owner
-//- $at_infos{5}:=Calling component method (optional)
-//
-// --- set your own conditions, depending of the 5 array elements ---
-$Allow:=False  // default answer
-If (Application type#4D Server )
-// ALERT(aa4D_M_Host_Allow_Report_access' OK»)  // to control that it is called
-End if
-End if
-End if
-End if
-End if
-$0:=$ Allow
+```4d
+// Method: aa4D_Host_M_Allow_Report_access (available in the new Host template v10)
+// (Thomas Schlumberger, Preemptive method updated in December 2026)
 ```
+
+Code available in the new template available on Github, please check it: [4D_Info_Report_Host_T_v10_20.zip](https://github.com/4d/4D_Info_Report/releases/download/archives/4D_Info_Report_Host_T_v10_20.zip)
 
 It is up to you to design the conditions test (for example limiting this access to local network users, such Current user, etc.…)
 
@@ -105,58 +76,70 @@ To ease better usage of the component, there is a small Host template database, 
 
 <a id="host-template"></a>
 
-### In the «4D_Info_Report_Host_Template_v8_v17.4dbase», there is this HDI:
+### In the «4D_Info_Report_Host_Template_v10_v20.4dbase», there is this HDI:
 
-(content of the archive «4D_Info_Report_Host_T_v8_v17.zip»)
-
-```text
-// Method: aa4D_M_Host__How_Do_I
-// (Thomas.Schlumberger@4d.com, October 27, 2017)
+```4d
+// Method: aa4D_Host_M__How_Do_I
+// (Thomas.Schlumberger, December 17, 2026, version 10)
 //
-// If you are using the Information component (4D_Info_Report_v4.9rC or later),
-// Some specific Host methods will be tested by the component,
+// If you are using the Information component (4D_Info_Report v4.98.5 or later),
+// available without identification in Github:
+// Main link: https://github.com/4d/4D_Info_Report/
+// ChangeList: https://github.com/4d/4D_Info_Report/releases
+//
+// Some specific Host methods will be tested by the component.
+// Important: this new Host template has renamed the methods to ease their finding in your Host database:
+// the name begins with "aa4D_Host_M_" instead of "aa4D_M_Host_".
+//
 // If they exist and are shared, they will be used to communicate with the Host database.
 //
-// Note: if the component is removed, these methods will not disturb the behavior of the Host database, so they can be integrated in your Host database without drawback.
+// Note: if the component is removed, these methods included in your Host database
+// will not disturb the behavior or the compilation,
+// so they can be integrated in your Host database without drawback.
 //
-// at least copy (by Drag and Drop) these seven methods in your Host database:
-// -  «aa4D_H__Startup»   // to be called in the On Startup method
-// -  «aa4D_H_On_Server_Startup»  // to be called in the On Server Startup method
-// -  «aa4D_Host_GetDBParam»  (new shared method now usable with all versions of 4D).
-// -  «aa4D_M_Host_Manage_Info_Report»
-// -  «aa4D_M_Host_Attention_Reported»
-// -  «aa4D_M_Host_Allow_Report_access»
-// -  «aa4D_M_Host_SP_Scheduler» // Mandatory if using «aa4D_H_On_Server_Startup»
-// -  «aa4D_M_Host_Is_in_Unicode» (deprecated now, replaced by aa4D_Host_GetDBParam)
-// -  «aa4D_M_Host_Get_both_Timeout» (can use aa4D_Host_GetDBParam instead)
-// You must keep their original name, and set «shared by component and host database»
-// Reminder: to use the component «4D_Info_Report»,
-// just add it to the «Components» folder of the Host database or the 4D Application.
-// (if this «Components» folder does not exist, just create it).
+// We recommend to copy (by Drag and Drop) these eight methods in your Host database:
+// - "aa4D_Host_M_Is_4DIR_Loaded" // Preemptive method to detect if the component 4DIR is loaded
+
+// -   "aa4D_H__Startup" // to be called in the On Startup method
+// -   "aa4D_H_On_Server_Startup" // to be called in the On Server Startup method
+// -   "aa4D_Host_GetDBParam" (new shared method now usable with all versions of 4D).
+// -   "aa4D_Host_M_Manage_Info_Report"
+// -   "aa4D_Host_M_Attention_Reported"
+// -   "aa4D_Host_M_Allow_Report_access"
+// -   "aa4D_Host_M_SP_Scheduler" // Mandatory if using "aa4D_H_On_Server_Startup"
+
+// Two added example methods in this version 8 (2022) of the Host template:
+// - "aa4D_Host_M_Stored_Proc_Remote" (to launch a stored procedure in remote mode)
+// - "aa4D_Host_M_Stored_Proc_RemCall" (minimal code example to launch this stored proc.)
+
+
+// You must keep their original name, and set "shared by component and host database"
+
+// Reminder: to use the component "4D_Info_Report", via Github, there are two ways:
+// 1/ download the corresponding archive depending of the version of 4D,
+// add the archive of the component unzipped in the "Components" folder of the Host database or the 4D Application.
+// (if this "Components" folder does not exist, just create it).
 //
-// As this database is compatible with 4D 17 database:
-// To use these methods with a Host database that is running with 4D 17 or later versions,
-// just convert a copy of this Template database with your current 4D ersion
-// before drag & dropping these methods into the Host database.
+// 2/ add the Github link of the component to the dependency Manager
+// This database code is compatible with 4D 19 LTS and later database:
+// …
 ```
 
 Note: To force a French content of the report, you can add an empty file named “French_interface” *
 
 <a id="french-interface-example"></a>
 
-### in the “Resources” folder of the component, the created reports with use French labels:
+in the “Resources” folder of the component, the created reports will use French labels:
 
+```text
 Information report version 4.90 (2025-08-08) V_F
-
 …
-
-Computer name:                 DESKTOP-0QSGE2R
-
-User name:                     Schlumberger_PC
-
+Nom de l'ordinateur :                     DESKTOP-0QSGE2R
+Nom de l'utilisateur :                    Schlumberger_PC
 …
+```
 
-*(“French_interface”, “French_interface.txt”, “French_interface.rtf” tested in the Resources folder).
+*(“French_interface”, “French_interface.txt”, “French_interface.rtf” tested in the Resources folder).
 
 You can also create and copy such empty file in the preferences folder: “4D_Info_Report_Prefs”.
 
@@ -174,7 +157,7 @@ On Windows: Startup Disk\(user name)\AppData\Roaming\(your 4D application)\4D_In
 
 On macOS: Startup Disk:(user name):Library:Application Support:(your 4D application): 4D_Info_Prefs
 
-This folder can already include previous internal preferences, VB scripts to help parsing the system.
+This folder can already include previous internal preference.
 
 ### After implementing these methods provided in your Host database:
 
@@ -204,56 +187,43 @@ All created processes are named “4DIReport_...” so you can easily notice the
 
 “4DIReport_SP_Scheduler” is the name of the stored procedure created to generate the reports.
 
-```text
 If there are more than 8 tables in your Host database, a worker is created to finish the creation of the reports (“4DIReport_W_CreatedReportFile”), if your database is compiled and using 64-bit.
-If from a remote user to the Server, you check “Live update” in the compare dialog or the Graph dialog, you will be registered (“(“4DIReport_W_Update_(user name and IP) to receive the values of each new report created on the Server to complete your List box or SVG Graph.
-```
 
-With the component version for 4D 17 (not 64-bit only), you will be able to use it with a non Unicode mode Host database (not the recommended mode).
-
-Updates of the component policy (modified in v4.90)
-
-There is on average an update of the component every two months, that includes new features, and recognition of new versions of 4D and 4D Server.
-
-It is then important to check from time to time if an update of the component is available via the forums or source where it was downloaded.
+If from a remote user to the Server, you check “Live update” in the compare dialog or the Graph dialog, you will be registered (“4DIReport_W_Update_(user name and IP)”) to receive the values of each new report created on the Server to complete your List box or SVG Graph.
 
 <a id="update-policy"></a>
 
+## Updates of the component policy:
+
+There is on average an update of the component every two months, that includes new features, and recognition of new versions of 4D and 4D Server.
+
+It is then important to check from time to time if an update of the component is available via GitHub.
+
 Here is the link to the public 4D Github where are available the built versions of the component 4D_Info_Report : <https://github.com/4d/4D_Info_Report>
 
-4D_Info_Report v4.90 is the current version of the component for 4D 20 LTS and 20 Rx
+**4D_Info_Report v4.98.5 is the current version of the component for 4D 20 LTS and later**
 
-An updated version* 4.83 is provided for 4D 19, 4D 19R6 (compatible with later versions)
+***An updated version v4.98.5 is also provided for 4D 19 LTS*** *(compatible with later versions)*
 
-An updated version* 4.65 is provided for 4D 18, 4D 18R5 (compatible with later versions)
-
-### (* these updates have the same versioning, but get an updated date (February 25, 2025):
-
-These updates did match previous documentation : 4D_Info_Report_v4_89_Ref_v41.pdf
-
-Keep a copy of the original versions of the components for 19 and 18, just in case.)
+**All v4.98.x components share this documentation (4D_Info_Report_v4_98_5_Ref_v46.pdf)**
 
 We recommend updating the component when available, to get more updated information in reports.
 
-Reminder of the historic link to get the last current and archived versions of the component,
+***Attention**: the historical website taow.4d.com is not available anymore!*
+*https://taow.4d.com/Tool-4D-Info-Report/PS.1938271.en.html*
 
-### the documentation, and some Host templates (also for earlier versions of 4D):
-
-<https://taow.4d.com/Tool-4D-Info-Report/PS.1938271.en.html>
-
-Also, there are announcements of every update of the component in the Partners section of the forum (https://discuss.4d.com) with the Changelist, when a new version is available:
-
-<https://discuss.4d.com/c/english-community/partners-worldwide/26>
+Also, there were announcements of every update of the component in the Partners section of the forum (https://discuss.4d.com) with the Changelist, when a new version was available:
+https://discuss.4d.com/c/english-community/partners-worldwide/26 (this is now deprecated).
 
 <a id="support-apple-silicon"></a>
 
 ## Support of Apple Silicon computers:
 
-4D_Info_Report v4.90 (for 4D 20 LTS up to 20 R10) has been tested and validated with the recent new generation of Apple computers that use the M4 processor.
+4D_Info_Report v4.98 (for 4D 20 LTS up to 21 R4) has been tested and validated with the recent new generation of Apple computers that use the M1 to M5 Pro processors.
 
-It is up to you to use the recommended and supported versions of 4D for Monterey, Verdana, Sonoma, and Sequoia (and Tahoe when public release available), also on Silicon processors
+It is up to you to use the recommended and supported versions of 4D for Monterey, Ventura, Sonoma, Sequoia and Tahoe, also on all currently available mac computers with silicon processor.
 
-Support of the v19 releases down to the v12 are available in the Archive section in Github/TAOW.
+This component has been tested with the current beta of Golden Gate (beta 6)
 
 <!-- NAV_BUTTONS_START -->
 ## Navigation

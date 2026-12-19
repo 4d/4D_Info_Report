@@ -4,6 +4,17 @@
 
 This page documents aa4D_NP_Report_Analyse_Display in the 4D_Info_Report reference.
 
+## Syntax
+
+```4d
+aa4D_NP_Report_Analyse_Display ({Report name or Full path}; {ReportContent})
+```
+
+| Parameter | Type | Description |
+|---|---|---|
+| Report name or Full path | Text | Name of the report or full path name of the report |
+| ReportContent | Text | Text content of the corresponding report |
+
 ## Description
 
 The **aa4D_NP_Report_Analyse_Display** command allows you to display a dialog that lets you compare the (last created) report with an earlier one (or a later one), and see for example the variation of records in each table (by value and percentage), to get an idea of what is moving most.
